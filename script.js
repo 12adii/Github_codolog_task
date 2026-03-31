@@ -1,8 +1,11 @@
+let tableBody = document.querySelector("#dataTable tbody");
+
+tableBody.innerHTML = "<tr><td colspan='3'>Loading...</td></tr>";
 
 fetch('https://jsonplaceholder.typicode.com/users')
     .then(response => response.json())
     .then(data => {
-        let tableBody = document.querySelector("#dataTable tbody");
+        tableBody.innerHTML = "";
 
         data.forEach(user => {
             let row = `
@@ -15,4 +18,6 @@ fetch('https://jsonplaceholder.typicode.com/users')
             tableBody.innerHTML += row;
         });
     })
-    .catch(error => console.log("Error:", error));
+    .catch(error => {
+        tableBody.innerHTML = "<tr><td colspan='3'>Failed to load data</td></tr>";
+    });
